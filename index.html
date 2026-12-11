@@ -772,6 +772,35 @@ span.pv,span.pw,span.px{padding:2px 6px}
 @media(max-width:759px){.vn-text{font-size:13px;min-height:5.8em}.vn-box{padding:18px 10px 8px}}
 .vn-caret{display:inline-block;width:6px;height:12px;margin-left:2px;background:var(--ink);vertical-align:-1px;animation:youb .6s steps(2) infinite}
 .vn-count{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:#5a4a7a}
+.mine-wrap{display:grid;gap:20px}
+/* Saudagar Bram: panel visual novel bernuansa cokelat-emas */
+.vn.bram .vn-port{background:linear-gradient(180deg,#24180f 0,#432d1c 70%,#5a3d26 100%);box-shadow:inset 0 0 0 4px #8a5d36,inset 0 0 0 7px #24180f}
+.vn.bram .vn-glow{background:radial-gradient(circle,rgba(242,201,76,.24),transparent 65%)}
+.vn.bram .vn-x{background:#4d301b;color:#f6ecd2;box-shadow:inset 0 -3px 0 #24180f}
+.vn.bram .vn-box{box-shadow:inset 0 3px 0 #fff6de,inset 0 -5px 0 #d4c09a,inset 0 0 0 3px #8a5d36}
+.vn.bram .vn-name{background:#8a5d36;box-shadow:inset 0 -3px 0 #4d301b}
+.vn.bram .vn-count{color:#7a5230}
+.vn.bram .vn-more{background:#8a5d36;box-shadow:inset 0 -3px 0 #4d301b}
+.vn.bram .vn-more:hover{background:#9a6b3f}
+.vn.talking .vn-mouth{animation:vtalk .3s steps(1) infinite}
+.b-coin{transform-box:fill-box;transform-origin:50% 50%}
+.vn.counting .b-coin{animation:coinflip .8s steps(6) 2}
+@keyframes coinflip{25%{transform:translateY(-4px) scaleX(.25)}50%{transform:translateY(-7px) scaleX(1)}75%{transform:translateY(-4px) scaleX(.25)}}
+.vn-tab.bram{background:linear-gradient(180deg,#4a3220,#24180f);box-shadow:inset 0 0 0 3px #8a5d36,inset 0 -5px 0 #24180f}
+.vn-tab.bram:hover{background:linear-gradient(180deg,#5c3f28,#36241a)}
+.bl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.bl li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#1a1b21;box-shadow:inset 4px 0 0 #4a4f63}
+.bl li.cur{box-shadow:inset 4px 0 0 var(--acc)}
+.bl li.done{box-shadow:inset 4px 0 0 var(--moss)}
+.bl-n{flex:none;display:grid;place-items:center;width:28px;height:28px;background:#2c2f3a;color:var(--bone);font-size:14px}
+.bl li.done .bl-n{background:#3d5a33;color:#d6efb4}
+.bl li.cur .bl-n{background:var(--acc);color:#1d140e}
+.bl-t b{display:block;font-size:15px;color:var(--bone);margin-bottom:2px}
+.bl-d{display:block;font-size:14.5px;color:var(--bone2);line-height:1.5}
+.bl li.done .bl-d{text-decoration:line-through;text-decoration-color:rgba(184,173,151,.5)}
+@media(prefers-reduced-motion:reduce){.vn.counting .b-coin{animation:none}}
+/* panel yang sedang tersembunyi tidak perlu terus beranimasi */
+.vn:not(.on) .vn-glow,.vn:not(.on) .vn-lids,.vn:not(.on) .vn-caret{animation:none}
 .vn-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:8px}
 .vn-more{border:0;padding:6px 9px;min-height:32px;background:#4a3c68;color:#f3e7c9;font-size:13px;cursor:pointer;box-shadow:inset 0 -3px 0 #2c2442}
 .vn-more:hover{background:#5a4a7a}.vn-more:active{transform:translateY(2px)}
@@ -790,6 +819,10 @@ span.pv,span.pw,span.px{padding:2px 6px}
 .foot-t{font-size:15px;color:var(--bone2);margin:0 0 12px}
 .foot-nav{display:flex;flex-wrap:wrap;gap:10px}
 .foot-s{font-size:14px;color:#857d6e;margin:18px 0 0}
+.foot-credit{margin:30px auto 0;padding:22px 16px 0;max-width:1084px;text-align:center;border-top:3px solid #1c1a22}
+.foot-name{margin:0;font-size:clamp(17px,2.2vw,20px);color:var(--bone)}
+.foot-nim{margin:6px 0 0;font-size:15px;letter-spacing:.08em;color:var(--acc2)}
+@media(max-width:759px){.foot{padding-bottom:84px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
@@ -903,6 +936,7 @@ const SFX = (() => {
         rumble: () => { noise(0.7, { f: 300, v: 0.06 }); [0, 0.18, 0.36].forEach(at => tone(140, 0.05, { type: 'triangle', at, v: 0.04 })); },
         talk: () => { [660, 880, 740, 990].forEach((f, i) => tone(f, 0.045, { at: i * 0.055, v: 0.028 })); },
         dash: () => { noise(0.16, { f: 2200, v: 0.035 }); [0, 0.11, 0.22].forEach(at => tone(180, 0.04, { type: 'triangle', at, v: 0.04 })); },
+        coin: () => { tone(988, 0.07, { type: 'square', v: 0.035 }); tone(1319, 0.16, { type: 'square', v: 0.035, at: 0.07 }); },
         growl: () => { tone(78, 0.9, { type: 'sawtooth', to: 42, v: 0.07 }); noise(0.9, { f: 260, v: 0.05 }); },
         shing: () => { tone(1700, 0.28, { type: 'triangle', to: 2500, v: 0.03 }); },
         win: () => { [523, 659, 784, 659, 784, 1046].forEach((f, i) => tone(f, 0.12, { at: i * 0.11, v: 0.045 })); },
@@ -1594,7 +1628,7 @@ const NPCS = {
     'p1-train': { kind: 'hermit', tips: ['Kumpulkan semua mantra sebelum turun. Istilah di kitab ini sering muncul di soal Ignar.', 'Slime cukup sekali tebas. Goblin dan skeleton butuh dua.'] },
     'p2-why': { kind: 'hermit', tips: ['Pilih model paling sederhana yang cukup: pola datar cukup regex, struktur bersarang butuh CFG.', 'Teori juga memberi tahu batas: halting problem tidak bisa diselesaikan mesin apa pun.'] },
     'p2-hist': { kind: 'merchant', tips: ['Geser prasasti ke samping atau ketuk tahunnya. Urutannya mengikuti waktu.', 'Perhatikan polanya: teori lahir lebih dulu, lalu bertahun-tahun kemudian menjadi alat seperti grep dan yacc.'] },
-    'p2-mine': { kind: 'hermit', tips: ['Coba muatan "hadiah = nama * 2;". Lexer dan parser meloloskannya, tetapi gerobak tertahan di Pemeriksaan tipe.', 'Kode mesin di stasiun terakhir hanya PUSH, POP, dan operasi. Pada akhirnya compiler pun bekerja dengan stack.'] },
+    'p2-mine': { kind: 'merchant', open: 'bram-open', tips: ['Halo, aku Bram! Daftar pesananku ada di buku di bawah jalur ini. Ketuk aku kapan saja untuk membuka jendela dagangku.', 'Kode mesin di stasiun terakhir hanya PUSH, POP, dan operasi. Pada akhirnya compiler pun bekerja dengan stack.'] },
     'p2-apps': { kind: 'merchant', tips: ['Di demo compiler, ketik karakter aneh seperti $ untuk melihat lexer menolaknya.', 'Di demo ATM, tekan Tarik tunai sebelum memasukkan kartu. Transisinya tidak ada, jadi ditolak.'] },
     'p2-gate': { kind: 'hermit', tips: ['Bekal mantra: [abc] satu karakter dari himpunan, a* nol atau lebih, a+ satu atau lebih, a? opsional, (x|y) pilihan, \\. titik sungguhan.', 'Pintu membaca seluruh string dari awal sampai akhir, persis seperti DFA. Jadi ^ dan $ sudah otomatis terpasang.', 'Jebakan paling licik di pintu ini adalah string kosong ε. Pastikan pola + atau * kamu tidak salah menerimanya.'] },
     'p2-train': { kind: 'merchant', tips: ['Verdan suka bertanya soal lexer, regex, dan FSM. Kumpulkan mantranya dulu.', 'Anak panah lebih cepat dari pedang, tetapi monster tetap butuh jumlah serangan yang sama.'] },
@@ -1854,10 +1888,11 @@ const Lore = memo(function Lore({ page, setPage }) {
 });
 /* ---------------- Zona 2: kerangka seksi ---------------- */
 const hashStr = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99991, 7);
-function Npc({ kind, tips }) {
+function Npc({ kind, tips, open }) {
     const [i, setI] = useState(-1);
     const name = NPC_NAMES[kind], w = kind === 'hermit' ? 12 : 14, h = kind === 'hermit' ? 17 : 15;
-    const talk = () => { setI(n => (n + 1) % tips.length); SFX.talk(); };
+    const talk = () => { setI(n => (n + 1) % tips.length); SFX.talk(); if (open)
+        window.dispatchEvent(new Event(open)); };
     return (React.createElement("div", { className: "npc", style: { '--w': w } },
         i >= 0 && (React.createElement("div", { className: "npc-bw" },
             React.createElement("div", { key: i, className: "npc-bub", role: "status" },
@@ -3415,6 +3450,120 @@ function astLayout(ast) {
     nodes.forEach(n => { n.x = 20 + U / 2 + n.xu * U; n.y = 28 + n.d * 64; n.w = Math.max(40, n.l.length * 10 + 18); });
     return { nodes, edges, W: Math.max(1, leaf) * U + 40, H: (maxD + 1) * 64 + 12 };
 }
+/* potret setengah badan Saudagar Bram (gaya visual novel) */
+const MER_MATS = {
+    T: { z: 1, t: ['#a87545', '#8a5d36', '#6c4527', '#4d301b'] }, A: { z: 1.5, t: ['#c4503f', '#a3402f', '#7f3024', '#5a2119'] },
+    F: { z: 2, t: ['#9fe3d2', '#62bfa9', '#3f9482', '#2a6a5c'] }, S: { z: 3, t: ['#f6cfa4', '#e2ae82', '#c08a60', '#9a6a45'] },
+    O: { z: 4, t: ['#9a6a3e', '#7c522d', '#603d20', '#432a15'] }, E: { flat: '#fbf5ea' }, P: { flat: '#2a1a12' }, Q: { flat: '#ffffff' },
+    K: { flat: '#e48f7a' }, N: { flat: '#c98a62' }, G: { z: 1, t: ['#6e9a52', '#557d40', '#3f6030', '#2b4421'] },
+    W: { z: 2, t: ['#f6ecd2', '#e2d3ae', '#c5b38b', '#a1906b'] }, R: { z: 2.5, t: ['#e0634c', '#bf4c3a', '#96392c', '#6b281f'] },
+    C: { z: 3, t: ['#9a6640', '#7a4e2f', '#5d3a22', '#412816'] }, B: { z: 3.5, t: ['#fbf3df', '#efe3c4', '#d8c9a3', '#b9aa84'] }, X: { flat: '#6b5236' },
+    Y: { z: 5, t: ['#fff0a8', '#f2c94c', '#c8962c', '#8f6618'] }, D: { flat: '#2a1c12' },
+};
+function buildMerchant() {
+    const g = makeGrid(48, 56);
+    ell(g, 24, 60, 23, 20, 'G'); // badan + rompi
+    poly(g, [[19, 41], [29, 41], [24, 53]], 'W'); // kemeja
+    poly(g, [[16, 37], [32, 37], [33, 41], [28, 43], [24, 41.5], [20, 43], [15, 41]], 'R'); // syal
+    ell(g, 14.6, 26, 1.6, 2.4, 'S');
+    ell(g, 33.4, 26, 1.6, 2.4, 'S'); // telinga
+    ell(g, 24, 26, 9.4, 10.6, 'S'); // wajah
+    for (let y = 17; y < 25; y++) {
+        plot(g, 15, y, 'O');
+        plot(g, 16, y, 'O');
+        plot(g, 32, y, 'O');
+        plot(g, 33, y, 'O');
+    }
+    ell(g, 24, 15.6, 16.5, 3.2, 'T'); // pinggiran topi
+    poly(g, [[15.5, 15], [16.5, 8], [19.5, 4], [28.5, 4], [31.5, 8], [32.5, 15]], 'T'); // mahkota topi
+    for (let x = 16; x < 33; x++) {
+        plot(g, x, 11, 'A', ['T']);
+        plot(g, x, 12, 'A', ['T']);
+    }
+    stroke(g, [[31, 12], [35, 7], [39, 2]], 1.4, 0.5, 'F'); // bulu topi
+    for (let x = 18; x <= 21; x++)
+        plot(g, x, 21, 'O');
+    for (let x = 27; x <= 30; x++)
+        plot(g, x, 21, 'O'); // alis
+    const eye = x0 => { [['E', 0], ['P', 1], ['Q', 2], ['E', 3]].forEach(([c, d]) => plot(g, x0 + d, 23, c)); [['E', 0], ['P', 1], ['P', 2], ['E', 3]].forEach(([c, d]) => plot(g, x0 + d, 24, c)); };
+    eye(18);
+    eye(27);
+    plot(g, 24, 26, 'N');
+    plot(g, 24, 27, 'N');
+    plot(g, 23, 28, 'N');
+    plot(g, 25, 28, 'N');
+    [[17, 27], [18, 27], [30, 27], [31, 27]].forEach(([x, y]) => plot(g, x, y, 'K'));
+    ell(g, 24, 34.5, 6.4, 3.6, 'O'); // janggut
+    poly(g, [[16.5, 29.5], [24, 28.6], [31.5, 29.5], [33, 32], [29, 31.6], [24, 30.6], [19, 31.6], [15, 32]], 'O'); // kumis
+    [23, 24, 25].forEach(x => plot(g, x, 32, 'D'));
+    stroke(g, [[12, 40], [16, 56]], 1.6, 1.6, 'C'); // tali ransel
+    [[22, 46], [26, 46], [22, 50], [26, 50]].forEach(([x, y]) => plot(g, x, y, 'Y', ['G']));
+    poly(g, [[3, 45], [21, 47.5], [21, 56], [3, 56]], 'C'); // buku dagang
+    poly(g, [[5, 46.5], [12, 47.3], [12, 56], [5, 56]], 'B');
+    poly(g, [[12.6, 47.4], [19.5, 48.3], [19.5, 56], [12.6, 56]], 'B');
+    [50, 52, 54].forEach(y => { for (let x = 6; x <= 10; x++)
+        plot(g, x, y, 'X'); for (let x = 14; x <= 18 - (y === 54 ? 2 : 0); x++)
+        plot(g, x, y, 'X'); });
+    ell(g, 39, 50, 3.4, 2.8, 'S'); // tangan
+    return g;
+}
+const _mer = {};
+function merchantParts() {
+    if (_mer.base)
+        return _mer;
+    _mer.base = toRects(shade(buildMerchant(), MER_MATS));
+    const c = makeGrid(48, 56);
+    ell(c, 39, 45, 2.6, 2.6, 'Y');
+    plot(c, 39, 45, 'D');
+    _mer.coin = toRects(shade(c, MER_MATS));
+    const sk = '#e2ae82';
+    _mer.lids = [18, 27].flatMap(x => [[x, 23, 4, sk], [x, 24, 4, '#7c522d']]);
+    _mer.mouth = [[22, 32, 5, '#5a2a1d'], [23, 33, 3, '#a84a3a']];
+    return _mer;
+}
+const BRAM_ORDERS = [
+    { id: 'ok', title: 'Antar selamat', text: 'Antarkan muatan apa saja sampai stasiun Kode mesin dengan selamat.', hint: 'Pilih salah satu contoh kode yang benar, lalu tekan Berangkat sampai habis.' },
+    { id: 'lex', title: 'Tertahan di Lexer', text: 'Buat gerobak tertahan di stasiun Lexer.', hint: 'Lexer menolak karakter yang tidak cocok dengan pola token mana pun, misalnya $ atau #.' },
+    { id: 'parse', title: 'Tertahan di Parser', text: 'Buat gerobak tertahan di stasiun Parser.', hint: 'Semua tokennya harus sah, tetapi urutannya salah. Coba kurung yang tidak ditutup atau operator ganda.' },
+    { id: 'type', title: 'Tertahan di Pemeriksaan tipe', text: 'Buat gerobak lolos Parser, tetapi tertahan di Pemeriksaan tipe.', hint: 'Grammar tidak peduli tipe. Coba kalikan teks dengan angka (nama * 2) atau pakai variabel yang belum dideklarasikan.' },
+    { id: 'own', title: 'Racikan sendiri', text: 'Ketik muatan buatanmu sendiri, bukan dari daftar contoh, yang selamat sampai Kode mesin.', hint: `Variabel yang terdaftar: ${Object.keys(SYMS).join(', ')}. Ingat titik koma di akhir.` },
+];
+function bramMatch(o, out) { return o.id === 'ok' ? out.fail < 0 : o.id === 'lex' ? out.fail === 0 : o.id === 'parse' ? out.fail === 1 : o.id === 'type' ? out.fail === 3 : out.fail < 0 && out.own; }
+function MerchantVN({ show, text, talking, counting, done, total, onClose, canOpen, onOpen, onNext, nextLabel }) {
+    const S = merchantParts();
+    const [n, setN] = useState(0);
+    useEffect(() => { setN(0); let c = 0; const id = setInterval(() => { c += 2; setN(Math.min(c, text.length)); if (c >= text.length)
+        clearInterval(id); }, 30); return () => clearInterval(id); }, [text]);
+    return (React.createElement(React.Fragment, null,
+        React.createElement("aside", { className: cx('vn bram', show && 'on', (talking || n < text.length) && 'talking', counting && 'counting'), "aria-label": "Saudagar Bram", "aria-hidden": show ? undefined : 'true' },
+            React.createElement("div", { className: "vn-port" },
+                React.createElement("span", { className: "vn-glow", "aria-hidden": "true" }),
+                React.createElement("svg", { viewBox: "0 0 48 56", shapeRendering: "crispEdges", className: "vn-svg", "aria-hidden": "true" },
+                    rectEls(S.base),
+                    React.createElement("g", { className: "vn-lids" }, rectEls(S.lids)),
+                    React.createElement("g", { className: "vn-mouth" }, rectEls(S.mouth)),
+                    React.createElement("g", { className: "b-coin" }, rectEls(S.coin))),
+                React.createElement("button", { type: "button", className: "vn-x font-pixel", onClick: onClose, tabIndex: show ? 0 : -1, "aria-label": "Tutup jendela Saudagar Bram" }, "\u00D7")),
+            React.createElement("div", { className: "vn-box" },
+                React.createElement("span", { className: "vn-name font-pixel" }, "Saudagar Bram"),
+                React.createElement("p", { className: "vn-text", "aria-hidden": "true" },
+                    text.slice(0, n),
+                    n < text.length && React.createElement("span", { className: "vn-caret" })),
+                React.createElement("p", { className: "sr-only", role: "status" }, show ? text : ''),
+                React.createElement("div", { className: "vn-foot" },
+                    React.createElement("p", { className: "vn-count font-pixel" },
+                        React.createElement(Ico, { n: "Scroll", s: 14 }),
+                        "Pesanan ",
+                        done,
+                        "/",
+                        total),
+                    nextLabel && React.createElement("button", { type: "button", className: "vn-more font-pixel", onClick: onNext, tabIndex: show ? 0 : -1 },
+                        nextLabel,
+                        " \u203A")))),
+        React.createElement("button", { type: "button", className: cx('vn-tab bram', canOpen && 'on'), onClick: onOpen, tabIndex: canOpen ? 0 : -1, "aria-hidden": canOpen ? undefined : 'true', "aria-label": "Panggil Saudagar Bram" },
+            React.createElement("svg", { viewBox: "10 3 28 30", shapeRendering: "crispEdges", "aria-hidden": "true" }, rectEls(S.base)),
+            React.createElement("span", { className: "font-pixel" }, "Bram"))));
+}
 function MinePipeline() {
     const [src, setSrc] = useState(MINE_PRESETS[0]);
     const [reached, setReached] = useState(-1);
@@ -3426,7 +3575,72 @@ function MinePipeline() {
         const fail = !lexOk ? 0 : !parse.ok ? 1 : !types.ok ? 3 : -1;
         return { toks, lexOk, parse, types, gen, fail, last: fail >= 0 ? fail : 4 };
     }, [src]);
-    const load = v => { setSrc(v); setReached(-1); setView(-1); setAuto(false); };
+    const load = v => { setSrc(v); setReached(-1); setView(-1); setAuto(false); ranKey.current = ''; };
+    // ---- Saudagar Bram: pesanan antar muatan ----
+    const narrowM = () => { try {
+        return matchMedia('(max-width: 759px)').matches;
+    }
+    catch (e) {
+        return false;
+    } };
+    const [orders, setOrders] = useState(() => { try {
+        return JSON.parse(localStorage.getItem('kodeks-bram')) || [];
+    }
+    catch (e) {
+        return [];
+    } });
+    const nextOrder = list => BRAM_ORDERS.find(o => !list.includes(o.id));
+    const askText = list => { const o = nextOrder(list); return o ? `Pesanan ${BRAM_ORDERS.indexOf(o) + 1}: ${o.text} Petunjuk: ${o.hint}` : 'Semua pesananku beres! Sekarang kamu tahu sendiri: setiap tahap compiler menangkap jenis kesalahan yang berbeda, dari regex di Lexer sampai grammar di Parser.'; };
+    const [bram, setBram] = useState(() => ({ open: !narrowM(), text: `Selamat datang di jalur tambangku! Aku punya ${BRAM_ORDERS.length} pesanan antar muatan. ` + askText(orders), phase: 'ask', counting: false }));
+    const [mineView, setMineView] = useState(false);
+    const mineRef = useRef(null), ranKey = useRef('');
+    useEffect(() => {
+        const el = mineRef.current;
+        if (!el || !('IntersectionObserver' in window))
+            return;
+        const io = new IntersectionObserver(es => setMineView(es.some(e => e.isIntersecting)), { rootMargin: '-15% 0px -25% 0px' });
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+    useEffect(() => { const on = () => { setBram(b => ({ ...b, open: true })); SFX.talk(); }; window.addEventListener('bram-open', on); return () => window.removeEventListener('bram-open', on); }, []);
+    useEffect(() => {
+        if (reached < 0 || reached !== R.last)
+            return;
+        const key = src + '#' + reached;
+        if (ranKey.current === key)
+            return;
+        ranKey.current = key;
+        const own = !MINE_PRESETS.includes(src.trim()), out = { fail: R.fail, own };
+        let say;
+        if (R.fail === 0)
+            say = `Gerobakku ditahan di Lexer! Karakter '${R.toks.find(t => t.type === 'ERROR').text}' tidak cocok dengan pola regex token mana pun, jadi DFA-nya berhenti.`;
+        else if (R.fail === 1)
+            say = `Ditahan di Parser! Semua tokennya sah, tetapi urutannya tidak sesuai grammar: ${R.parse.error}.`;
+        else if (R.fail === 3)
+            say = `Ditahan di Pemeriksaan tipe! ${R.types.error} Grammar tidak bisa menangkap kesalahan semacam ini, makanya compiler punya tahap sendiri.`;
+        else {
+            const last = R.gen.trace[R.gen.trace.length - 2];
+            say = `Muatanku tiba di Kode mesin! Hasilnya ${R.parse.ast.name} = ${last ? last.stack : '?'}. Lexer memotongnya jadi ${R.toks.length} token, Parser menyusun pohonnya, dan semua tipe cocok.`;
+        }
+        const fresh = BRAM_ORDERS.filter(o => !orders.includes(o.id) && bramMatch(o, out));
+        if (fresh.length) {
+            const nl = [...orders, ...fresh.map(o => o.id)];
+            setOrders(nl);
+            try {
+                localStorage.setItem('kodeks-bram', JSON.stringify(nl));
+            }
+            catch (e) { }
+            say = `Pesanan "${fresh.map(o => o.title).join('" dan "')}" selesai! ` + say;
+            later2(() => SFX.coin(), 700);
+            setBram(b => ({ ...b, open: true, text: say, phase: 'report', counting: true }));
+            later2(() => setBram(b => ({ ...b, counting: false })), 1800);
+            if (narrowM())
+                later2(() => setBram(b => (b.text === say ? { ...b, open: false } : b)), 11000);
+        }
+        else
+            setBram(b => ({ ...b, open: b.open || !narrowM(), text: say, phase: 'report', counting: false }));
+    });
+    const bramNext = () => { setBram(b => ({ ...b, text: askText(orders), phase: 'ask' })); SFX.talk(); };
     const advance = () => { if (reached >= R.last)
         return; const n = reached + 1; setReached(n); setView(n); SFX.rumble(); if (n === R.last)
         later2(() => (R.fail === n ? SFX.no() : SFX.ok()), 650); };
@@ -3534,44 +3748,65 @@ function MinePipeline() {
     return (React.createElement(React.Fragment, null,
         React.createElement(Parch, { className: "prose-p" },
             React.createElement("p", null, "Contoh compiler di lantai berikutnya baru satu kartu. Di sini satu baris kode benar-benar diangkut melewati setiap tahap compiler. Isi gerobak dengan kode, lalu berangkatkan. Kalau sebuah tahap menemukan kesalahan, gerobak tertahan di stasiun itu.")),
-        React.createElement(Stone, { className: "p-4 sm:p-5 mine" },
-            React.createElement("div", { className: "flex flex-wrap gap-2 items-center" },
-                React.createElement("label", { htmlFor: "mine-in", className: "lbl m-0" }, "Muatan"),
-                React.createElement("input", { id: "mine-in", className: "inp mono mine-in", value: src, maxLength: 60, onChange: e => load(e.target.value) })),
-            React.createElement("div", { className: "mine-presets flex flex-wrap gap-2 mt-2" }, MINE_PRESETS.map(x => React.createElement("button", { key: x, type: "button", className: cx(BTN, 'chip mono', src === x && 'on'), onClick: () => load(x) }, x))),
-            React.createElement("div", { className: "mtrack", "aria-label": "Jalur tambang compiler" },
-                React.createElement("div", { className: "mt-depot font-pixel", style: { left: '0%' } }, "Depot"),
-                STATIONS.map((s, i) => (React.createElement("button", { key: s.name, type: "button", className: cx('stn', i <= reached && 'lit', i === view && 'on', blocked && R.fail === i && 'bad'), style: { left: X(i) + '%' }, disabled: i > reached, onClick: () => setView(i), "aria-label": `Stasiun ${i + 1}: ${s.name}` },
-                    React.createElement("span", { className: "stn-lamp" }),
-                    React.createElement("span", { className: "stn-sign font-pixel" }, i + 1),
-                    React.createElement("span", { className: "stn-name font-pixel" },
-                        React.createElement("span", { className: "hide-sm" }, s.name),
-                        React.createElement("span", { className: "show-sm" }, s.short))))),
-                blocked && React.createElement("span", { className: "rocks", style: { left: `calc(${X(R.fail)}% + 22px)` }, "aria-hidden": "true" }, [0, 1, 2, 3, 4].map(k => React.createElement("i", { key: k }))),
-                React.createElement("div", { className: cx('mcart', reached >= 0 && 'go'), style: { left: cartLeft + '%' } },
-                    React.createElement("span", { className: "cargo mono" }, src),
-                    React.createElement(Sprite, { rects: SPR().cart, w: 18, h: 10 })),
-                React.createElement("div", { className: "mt-rail" })),
-            React.createElement("div", { className: "flex flex-wrap gap-2 items-center mt-4" },
-                React.createElement(Btn, { v: "moss", onClick: advance, disabled: reached >= R.last },
-                    React.createElement(Ico, { n: "SkipForward", s: 16 }),
-                    reached < 0 ? 'Berangkat' : 'Stasiun berikutnya'),
-                React.createElement(Btn, { v: "tab", "aria-pressed": auto, onClick: () => setAuto(!auto), disabled: reached >= R.last },
-                    React.createElement(Ico, { n: auto ? 'Pause' : 'Play', s: 16 }),
-                    auto ? 'Jeda' : 'Jalan otomatis'),
-                React.createElement(Btn, { onClick: () => load(src) },
-                    React.createElement(Ico, { n: "RotateCcw", s: 16 }),
-                    "Kembali ke depot"))),
-        React.createElement(Stone, { className: "p-4 sm:p-5 mine-panel" }, st ? (React.createElement(React.Fragment, null,
+        React.createElement("div", { ref: mineRef, className: "mine-wrap" },
+            React.createElement(Stone, { className: "p-4 sm:p-5 mine" },
+                React.createElement("div", { className: "flex flex-wrap gap-2 items-center" },
+                    React.createElement("label", { htmlFor: "mine-in", className: "lbl m-0" }, "Muatan"),
+                    React.createElement("input", { id: "mine-in", className: "inp mono mine-in", value: src, maxLength: 60, onChange: e => load(e.target.value) })),
+                React.createElement("div", { className: "mine-presets flex flex-wrap gap-2 mt-2" }, MINE_PRESETS.map(x => React.createElement("button", { key: x, type: "button", className: cx(BTN, 'chip mono', src === x && 'on'), onClick: () => load(x) }, x))),
+                React.createElement("div", { className: "mtrack", "aria-label": "Jalur tambang compiler" },
+                    React.createElement("div", { className: "mt-depot font-pixel", style: { left: '0%' } }, "Depot"),
+                    STATIONS.map((s, i) => (React.createElement("button", { key: s.name, type: "button", className: cx('stn', i <= reached && 'lit', i === view && 'on', blocked && R.fail === i && 'bad'), style: { left: X(i) + '%' }, disabled: i > reached, onClick: () => setView(i), "aria-label": `Stasiun ${i + 1}: ${s.name}` },
+                        React.createElement("span", { className: "stn-lamp" }),
+                        React.createElement("span", { className: "stn-sign font-pixel" }, i + 1),
+                        React.createElement("span", { className: "stn-name font-pixel" },
+                            React.createElement("span", { className: "hide-sm" }, s.name),
+                            React.createElement("span", { className: "show-sm" }, s.short))))),
+                    blocked && React.createElement("span", { className: "rocks", style: { left: `calc(${X(R.fail)}% + 22px)` }, "aria-hidden": "true" }, [0, 1, 2, 3, 4].map(k => React.createElement("i", { key: k }))),
+                    React.createElement("div", { className: cx('mcart', reached >= 0 && 'go'), style: { left: cartLeft + '%' } },
+                        React.createElement("span", { className: "cargo mono" }, src),
+                        React.createElement(Sprite, { rects: SPR().cart, w: 18, h: 10 })),
+                    React.createElement("div", { className: "mt-rail" })),
+                React.createElement("div", { className: "flex flex-wrap gap-2 items-center mt-4" },
+                    React.createElement(Btn, { v: "moss", onClick: advance, disabled: reached >= R.last },
+                        React.createElement(Ico, { n: "SkipForward", s: 16 }),
+                        reached < 0 ? 'Berangkat' : 'Stasiun berikutnya'),
+                    React.createElement(Btn, { v: "tab", "aria-pressed": auto, onClick: () => setAuto(!auto), disabled: reached >= R.last },
+                        React.createElement(Ico, { n: auto ? 'Pause' : 'Play', s: 16 }),
+                        auto ? 'Jeda' : 'Jalan otomatis'),
+                    React.createElement(Btn, { onClick: () => load(src) },
+                        React.createElement(Ico, { n: "RotateCcw", s: 16 }),
+                        "Kembali ke depot"))),
+            React.createElement(Stone, { className: "p-4 sm:p-5 mine-panel" }, st ? (React.createElement(React.Fragment, null,
+                React.createElement("div", { className: "flex flex-wrap items-center gap-3" },
+                    React.createElement("span", { className: "plaque font-pixel" }, view + 1),
+                    React.createElement("h3", { className: "h4 font-pixel m-0" }, st.name),
+                    React.createElement("span", { className: "model font-pixel" }, st.model)),
+                React.createElement("p", { className: "note" }, st.info),
+                React.createElement("div", { key: src + view, className: "mine-out" }, body()))) : React.createElement("p", { className: "note m-0" },
+                "Muatan siap di depot. Tekan ",
+                React.createElement("b", null, "Berangkat"),
+                " untuk mengirim gerobak ke stasiun pertama."))),
+        React.createElement(Stone, { className: "p-4 sm:p-5 bram-ledger" },
             React.createElement("div", { className: "flex flex-wrap items-center gap-3" },
-                React.createElement("span", { className: "plaque font-pixel" }, view + 1),
-                React.createElement("h3", { className: "h4 font-pixel m-0" }, st.name),
-                React.createElement("span", { className: "model font-pixel" }, st.model)),
-            React.createElement("p", { className: "note" }, st.info),
-            React.createElement("div", { key: src + view, className: "mine-out" }, body()))) : React.createElement("p", { className: "note m-0" },
-            "Muatan siap di depot. Tekan ",
-            React.createElement("b", null, "Berangkat"),
-            " untuk mengirim gerobak ke stasiun pertama."))));
+                React.createElement("h3", { className: "h4 font-pixel m-0" }, "Buku pesanan Saudagar Bram"),
+                React.createElement("span", { className: "cnt font-pixel" },
+                    orders.length,
+                    "/",
+                    BRAM_ORDERS.length,
+                    " selesai")),
+            React.createElement("ol", { className: "bl" }, BRAM_ORDERS.map((o, k) => { const ok = orders.includes(o.id), cur = !ok && nextOrder(orders) === o; return React.createElement("li", { key: o.id, className: cx(ok && 'done', cur && 'cur') },
+                React.createElement("span", { className: "bl-n font-pixel" }, ok ? React.createElement(Ico, { n: "Check", s: 14 }) : k + 1),
+                React.createElement("span", { className: "bl-t" },
+                    React.createElement("b", { className: "font-pixel" }, o.title),
+                    React.createElement("span", { className: "bl-d" }, o.text))); })),
+            orders.length > 0 && React.createElement(Btn, { className: "mt-3", onClick: () => { setOrders([]); try {
+                    localStorage.removeItem('kodeks-bram');
+                }
+                catch (e) { } setBram(b => ({ ...b, open: true, text: 'Buku pesanan kubuka dari awal. ' + askText([]), phase: 'ask' })); } },
+                React.createElement(Ico, { n: "RotateCcw", s: 16 }),
+                "Ulangi semua pesanan")),
+        ReactDOM.createPortal(React.createElement(MerchantVN, { show: mineView && bram.open, text: bram.text, counting: bram.counting, done: orders.length, total: BRAM_ORDERS.length, onClose: () => setBram(b => ({ ...b, open: false })), canOpen: mineView && !bram.open, onOpen: () => { setBram(b => ({ ...b, open: true })); SFX.talk(); }, onNext: bramNext, nextLabel: bram.phase === 'report' ? (nextOrder(orders) ? 'Pesanan berikutnya' : 'Lanjut') : null }), document.body)));
 }
 function Apps() {
     const [sel, setSel] = useState('compiler');
@@ -4613,7 +4848,10 @@ function App() {
                             React.createElement(Btn, { onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
                                 React.createElement(Ico, { n: "ArrowUp", s: 16 }),
                                 "Kembali ke permukaan")),
-                        React.createElement("p", { className: "foot-s" }, "Semua sprite, naga, monster, dan suara dibuat orisinal dengan SVG dan Web Audio di halaman ini.")))))));
+                        React.createElement("p", { className: "foot-s" }, "Semua sprite, naga, monster, dan suara dibuat orisinal dengan SVG dan Web Audio di halaman ini.")),
+                    React.createElement("div", { className: "foot-credit" },
+                        React.createElement("p", { className: "font-pixel foot-name" }, "Muhammad Andika Setia Negara BS"),
+                        React.createElement("p", { className: "mono foot-nim" }, "D121251026")))))));
 }
 function boot(data) {
     HOT_INIT = data || {};
